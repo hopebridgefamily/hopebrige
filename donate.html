@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate — HopeBridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Donate</div>
+    <h1>Donate Now</h1>
+    <p>Every contribution, big or small, moves a verified case closer to being fully funded.</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="form-shell">
+
+    <div class="alert alert-success" id="donate-success">
+      &#128153; Thank you! Your donation has been recorded. A receipt has been sent to your email.
+    </div>
+
+    <form id="donate-form" novalidate>
+
+      <h3>1. Choose where your donation goes</h3>
+      <div class="alert alert-success" id="dynamic-case-banner" style="display:none; margin-bottom:16px;"></div>
+      <div id="case-pick-list">
+        <div class="case-pick active" data-case="general" data-name="General Relief Fund" tabindex="0">
+          <div style="width:56px; height:56px; border-radius:8px; background:var(--green); display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0;">&#128153;</div>
+          <div class="case-pick-info">
+            <h4>General Relief Fund</h4>
+            <span>Distributed to the most urgent verified cases</span>
+          </div>
+        </div>
+        <div class="case-pick" data-case="maria" data-name="Help Maria with Surgery" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?q=80&w=200&auto=format&fit=crop" alt="Maria">
+          <div class="case-pick-info">
+            <h4>Help Maria with Surgery</h4>
+            <span>$2,350 raised of $5,000 goal &middot; Medical Emergency</span>
+          </div>
+        </div>
+        <div class="case-pick" data-case="johnson" data-name="Rebuild After House Fire" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1610478239817-e6f0f5e64d94?q=80&w=200&auto=format&fit=crop" alt="Johnson family house">
+          <div class="case-pick-info">
+            <h4>Rebuild After House Fire</h4>
+            <span>$1,850 raised of $4,000 goal &middot; House Fire</span>
+          </div>
+        </div>
+        <div class="case-pick" data-case="ahmed" data-name="Flood Relief Assistance" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1547683905-f686c993aae5?q=80&w=200&auto=format&fit=crop" alt="Flooded street">
+          <div class="case-pick-info">
+            <h4>Flood Relief Assistance</h4>
+            <span>$3,200 raised of $6,000 goal &middot; Natural Disaster</span>
+          </div>
+        </div>
+        <div class="case-pick" data-case="michael" data-name="Help After Job Loss" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1541580621-38f4e5c2c3e6?q=80&w=200&auto=format&fit=crop" alt="Michael">
+          <div class="case-pick-info">
+            <h4>Help After Job Loss</h4>
+            <span>$1,150 raised of $3,000 goal &middot; Job Loss</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:32px;">2. Choose an amount</h3>
+      <div class="donate-amounts">
+        <button type="button" class="amt-btn" data-amt="10">$10</button>
+        <button type="button" class="amt-btn active" data-amt="25">$25</button>
+        <button type="button" class="amt-btn" data-amt="50">$50</button>
+        <button type="button" class="amt-btn" data-amt="100">$100</button>
+      </div>
+      <div class="field">
+        <label for="custom-amount">Or enter a custom amount (USD)</label>
+        <input class="input" type="number" min="1" id="custom-amount" data-error-for="amount-error" placeholder="e.g. 75">
+        <span class="error-text" id="amount-error"></span>
+      </div>
+
+      <div class="check-row" style="margin-top:4px;">
+        <input type="checkbox" id="monthly">
+        <label for="monthly">Make this a monthly recurring donation</label>
+      </div>
+
+      <h3 style="margin-top:24px;">3. Your details</h3>
+      <div class="row-2">
+        <div class="field">
+          <label for="donor-name">Full name</label>
+          <input class="input" type="text" id="donor-name" data-error-for="donor-name-error" placeholder="Jane Doe">
+          <span class="error-text" id="donor-name-error"></span>
+        </div>
+        <div class="field">
+          <label for="donor-email">Email address</label>
+          <input class="input" type="email" id="donor-email" data-error-for="donor-email-error" placeholder="you@example.com">
+          <span class="error-text" id="donor-email-error"></span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="donor-country">Country</label>
+        <select class="input" id="donor-country" data-error-for="donor-country-error"></select>
+        <span class="error-text" id="donor-country-error"></span>
+      </div>
+
+      <h3 style="margin-top:24px;">4. Payment details</h3>
+      <div class="field">
+        <label for="card-number">Card number</label>
+        <input class="input" type="text" id="card-number" data-error-for="card-number-error" placeholder="1234 1234 1234 1234" maxlength="19">
+        <span class="error-text" id="card-number-error"></span>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="card-expiry">Expiry date</label>
+          <input class="input" type="text" id="card-expiry" data-error-for="card-expiry-error" placeholder="MM/YY" maxlength="5">
+          <span class="error-text" id="card-expiry-error"></span>
+        </div>
+        <div class="field">
+          <label for="card-cvc">CVC</label>
+          <input class="input" type="text" id="card-cvc" data-error-for="card-cvc-error" placeholder="123" maxlength="4">
+          <span class="error-text" id="card-cvc-error"></span>
+        </div>
+      </div>
+      <p class="field-hint" style="margin:-6px 0 20px;">&#128274; This is a demo form &mdash; no real payment is processed and no card data leaves your browser.</p>
+
+      <button type="submit" class="btn btn-primary-green btn-block btn-lg" id="donate-submit">
+        Donate <span id="donate-amount-label">$25</span> Now
+      </button>
+    </form>
+  </div>
+</div>
+
+<div style="height:80px;"></div>
+<div id="site-footer"></div>
+
+<script src="js/auth.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/donate.js"></script>
+</body>
+</html>

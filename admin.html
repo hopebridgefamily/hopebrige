@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — HopeBridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="dash-shell admin-shell">
+  <div class="dash-head">
+    <div>
+      <h1 id="admin-greeting" style="margin-bottom:4px;">Admin Panel</h1>
+      <p style="color:var(--text-muted); margin:0;">Every application, donation, and account update made by users appears here.</p>
+    </div>
+    <div style="display:flex; gap:12px; align-items:center;">
+      <span class="live-dot" id="live-indicator" title="Auto-refreshes when users make changes">&#9679; Live</span>
+      <button type="button" class="btn btn-outline" id="refresh-btn">Refresh</button>
+    </div>
+  </div>
+
+  <div class="dash-cards admin-cards">
+    <div class="dash-card">
+      <div class="stat-num" id="stat-users">0</div>
+      <div class="stat-label" style="color:var(--navy);">Registered Users</div>
+    </div>
+    <div class="dash-card">
+      <div class="stat-num" id="stat-apps">0</div>
+      <div class="stat-label" style="color:var(--green-dark);">Applications Submitted</div>
+    </div>
+    <div class="dash-card">
+      <div class="stat-num" id="stat-dons">0</div>
+      <div class="stat-label" style="color:var(--blue);">Donations Made</div>
+    </div>
+    <div class="dash-card">
+      <div class="stat-num" id="stat-raised">$0</div>
+      <div class="stat-label" style="color:var(--purple);">Total Raised</div>
+    </div>
+    <div class="dash-card">
+      <div class="stat-num" id="stat-countries">0</div>
+      <div class="stat-label" style="color:#12968A;">Countries Represented</div>
+    </div>
+    <div class="dash-card">
+      <div class="stat-num" id="stat-rating">—</div>
+      <div class="stat-label" style="color:var(--orange);">Average Review Rating</div>
+    </div>
+  </div>
+
+  <div class="admin-tabs" role="tablist">
+    <button class="admin-tab active" data-tab="applications" type="button">Applications</button>
+    <button class="admin-tab" data-tab="donations" type="button">Donations</button>
+    <button class="admin-tab" data-tab="users" type="button">Users</button>
+    <button class="admin-tab" data-tab="reviews" type="button">Reviews</button>
+  </div>
+
+  <section class="admin-panel active" id="panel-applications">
+    <div class="admin-panel-head">
+      <h3>Applications</h3>
+      <select class="input admin-filter" id="apps-filter" style="width:auto;">
+        <option value="all">All statuses</option>
+        <option value="Under Review">Under Review</option>
+        <option value="Approved">Approved</option>
+        <option value="Funded">Funded</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table class="admin-table" id="apps-table">
+        <thead>
+          <tr>
+            <th>Applicant</th>
+            <th>Category</th>
+            <th>Country</th>
+            <th>Amount Requested</th>
+            <th>Submitted</th>
+            <th>Status</th>
+            <th>Note to Applicant</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="apps-tbody"></tbody>
+      </table>
+    </div>
+    <div class="dash-empty" id="apps-empty" style="display:none;">
+      <p>No applications submitted yet.</p>
+    </div>
+  </section>
+
+  <section class="admin-panel" id="panel-donations">
+    <div class="admin-panel-head">
+      <h3>Donations</h3>
+    </div>
+    <div class="table-wrap">
+      <table class="admin-table" id="dons-table">
+        <thead>
+          <tr>
+            <th>Donor</th>
+            <th>Case</th>
+            <th>Amount</th>
+            <th>Frequency</th>
+            <th>Date</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="dons-tbody"></tbody>
+      </table>
+    </div>
+    <div class="dash-empty" id="dons-empty" style="display:none;">
+      <p>No donations recorded yet.</p>
+    </div>
+  </section>
+
+  <section class="admin-panel" id="panel-users">
+    <div class="admin-panel-head">
+      <h3>Registered Users</h3>
+    </div>
+    <div class="table-wrap">
+      <table class="admin-table" id="users-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Country</th>
+            <th>Role</th>
+            <th>Applications</th>
+            <th>Donations</th>
+          </tr>
+        </thead>
+        <tbody id="users-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="admin-panel" id="panel-reviews">
+    <div class="admin-panel-head">
+      <h3>Community Reviews</h3>
+    </div>
+    <div class="table-wrap">
+      <table class="admin-table" id="reviews-table">
+        <thead>
+          <tr>
+            <th>Reviewer</th>
+            <th>Country</th>
+            <th>Rating</th>
+            <th>Comment</th>
+            <th>Date</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="reviews-tbody"></tbody>
+      </table>
+    </div>
+    <div class="dash-empty" id="reviews-empty" style="display:none;">
+      <p>No reviews submitted yet.</p>
+    </div>
+  </section>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="js/auth.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

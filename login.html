@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — HopeBridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="auth-shell">
+  <div class="auth-side">
+    <span class="auth-badge">&#128274; Secure Login</span>
+    <h2>Welcome back to a community built on compassion.</h2>
+    <p>Sign in to track your application, manage your donations, or follow the cases you care about.</p>
+    <div class="auth-stats">
+      <div><strong>2,456</strong><span>Families Helped</span></div>
+      <div><strong>3,892</strong><span>Active Donors</span></div>
+      <div><strong>1,386</strong><span>Verified Cases</span></div>
+    </div>
+  </div>
+
+  <div class="auth-form-wrap">
+    <div class="auth-card">
+      <h1>Log in</h1>
+      <p class="lead">Enter your details to access your HopeBridge account.</p>
+
+      <div class="alert alert-error" id="form-alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input class="input" type="email" id="email" data-error-for="email-error" placeholder="you@example.com" autocomplete="email">
+          <span class="error-text" id="email-error"></span>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-row">
+            <input class="input" type="password" id="password" data-error-for="password-error" placeholder="Enter your password" autocomplete="current-password">
+            <button type="button" class="pass-toggle" id="toggle-password">Show</button>
+          </div>
+          <span class="error-text" id="password-error"></span>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:22px;">
+          <label style="display:flex; gap:8px; align-items:center; font-size:.86rem; color:var(--text-muted);">
+            <input type="checkbox" id="remember"> Remember me
+          </label>
+          <a href="#" style="font-size:.86rem; color:var(--blue); font-weight:600;">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary-blue btn-block btn-lg">Log In</button>
+      </form>
+
+      <div class="divider">or</div>
+
+      <p class="auth-foot-link">Don't have an account? <a href="register.html">Register now</a></p>
+      <p class="auth-foot-link" style="margin-top:6px; font-size:.78rem; color:var(--text-soft);">Demo tip: register an account first, then log in with the same email &amp; password.</p>
+    </div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="js/auth.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/layout.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // If already logged in, go straight to the right home page
+    const existing = HB.currentUser();
+    if (existing) {
+      window.location.href = existing.role === "admin" ? "admin.html" : "dashboard.html";
+      return;
+    }
+
+    const form = document.getElementById("login-form");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const formAlert = document.getElementById("form-alert");
+    const toggleBtn = document.getElementById("toggle-password");
+
+    toggleBtn.addEventListener("click", () => {
+      const isPassword = passwordInput.type === "password";
+      passwordInput.type = isPassword ? "text" : "password";
+      toggleBtn.textContent = isPassword ? "Hide" : "Show";
+    });
+
+    [emailInput, passwordInput].forEach(input => {
+      input.addEventListener("input", () => hbClearFieldError(input));
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formAlert.classList.remove("show");
+      let valid = true;
+
+      if (!hbValidEmail(emailInput.value.trim())) {
+        hbShowFieldError(emailInput, "Enter a valid email address.");
+        valid = false;
+      }
+      if (!passwordInput.value) {
+        hbShowFieldError(passwordInput, "Enter your password.");
+        valid = false;
+      }
+      if (!valid) return;
+
+      const result = HB.login(emailInput.value.trim(), passwordInput.value);
+      if (!result.ok) {
+        formAlert.textContent = result.message;
+        formAlert.classList.add("show");
+        return;
+      }
+
+      hbToast(`Welcome back, ${result.user.name.split(" ")[0]}!`, "success");
+      const dest = result.user.role === "admin" ? "admin.html" : "dashboard.html";
+      setTimeout(() => (window.location.href = dest), 600);
+    });
+  });
+</script>
+</body>
+</html>

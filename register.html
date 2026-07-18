@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — HopeBridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="auth-shell">
+  <div class="auth-side">
+    <span class="auth-badge">&#127793; Join HopeBridge</span>
+    <h2>Every account is either a lifeline or a hand extended to give one.</h2>
+    <p>Create a free account to apply for emergency assistance or to start supporting verified cases in your community.</p>
+    <div class="auth-stats">
+      <div><strong>$1.2M+</strong><span>Funds Raised</span></div>
+      <div><strong>2,456</strong><span>Families Helped</span></div>
+    </div>
+  </div>
+
+  <div class="auth-form-wrap">
+    <div class="auth-card">
+      <h1>Create your account</h1>
+      <p class="lead">Tell us a bit about yourself to get started.</p>
+
+      <div class="alert alert-error" id="form-alert"></div>
+
+      <form id="register-form" novalidate>
+
+        <div class="field">
+          <label>I want to&hellip;</label>
+          <div class="role-toggle">
+            <button type="button" class="role-btn active" data-role="applicant">
+              <span>&#128196;</span> Apply for Help
+            </button>
+            <button type="button" class="role-btn" data-role="donor">
+              <span>&#128153;</span> Donate &amp; Support
+            </button>
+          </div>
+          <input type="hidden" id="role" value="applicant">
+        </div>
+
+        <div class="field">
+          <label for="name">Full name</label>
+          <input class="input" type="text" id="name" data-error-for="name-error" placeholder="Jane Doe" autocomplete="name">
+          <span class="error-text" id="name-error"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input class="input" type="email" id="email" data-error-for="email-error" placeholder="you@example.com" autocomplete="email">
+          <span class="error-text" id="email-error"></span>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input class="input" type="tel" id="phone" data-error-for="phone-error" placeholder="+254 700 000 000" autocomplete="tel">
+          <span class="error-text" id="phone-error"></span>
+        </div>
+
+        <div class="field">
+          <label for="country">Country</label>
+          <select class="input" id="country" data-error-for="country-error"></select>
+          <span class="error-text" id="country-error"></span>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="password">Password</label>
+            <input class="input" type="password" id="password" data-error-for="password-error" placeholder="Min. 8 characters" autocomplete="new-password">
+            <span class="error-text" id="password-error"></span>
+          </div>
+          <div class="field">
+            <label for="confirm">Confirm password</label>
+            <input class="input" type="password" id="confirm" data-error-for="confirm-error" placeholder="Re-enter password" autocomplete="new-password">
+            <span class="error-text" id="confirm-error"></span>
+          </div>
+        </div>
+
+        <div class="check-row">
+          <input type="checkbox" id="terms">
+          <label for="terms">I agree to HopeBridge's <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</label>
+        </div>
+        <span class="error-text" id="terms-error" style="margin-top:-14px; margin-bottom:14px;"></span>
+
+        <button type="submit" class="btn btn-primary-green btn-block btn-lg">Create Account</button>
+      </form>
+
+      <p class="auth-foot-link">Already have an account? <a href="login.html">Log in</a></p>
+    </div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="js/auth.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/layout.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (HB.currentUser()) {
+      window.location.href = "dashboard.html";
+      return;
+    }
+
+    const roleButtons = document.querySelectorAll(".role-btn");
+    const roleInput = document.getElementById("role");
+    roleButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        roleButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        roleInput.value = btn.dataset.role;
+      });
+    });
+
+    const countrySelect = document.getElementById("country");
+    hbPopulateCountrySelect(countrySelect);
+    countrySelect.addEventListener("change", () => hbClearFieldError(countrySelect));
+
+    const form = document.getElementById("register-form");
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const phoneInput = document.getElementById("phone");
+    const passwordInput = document.getElementById("password");
+    const confirmInput = document.getElementById("confirm");
+    const termsInput = document.getElementById("terms");
+    const formAlert = document.getElementById("form-alert");
+
+    [nameInput, emailInput, phoneInput, passwordInput, confirmInput].forEach(input => {
+      input.addEventListener("input", () => hbClearFieldError(input));
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formAlert.classList.remove("show");
+      let valid = true;
+
+      if (nameInput.value.trim().length < 2) {
+        hbShowFieldError(nameInput, "Enter your full name.");
+        valid = false;
+      }
+      if (!hbValidEmail(emailInput.value.trim())) {
+        hbShowFieldError(emailInput, "Enter a valid email address.");
+        valid = false;
+      }
+      if (phoneInput.value.trim().length < 7) {
+        hbShowFieldError(phoneInput, "Enter a valid phone number.");
+        valid = false;
+      }
+      if (!countrySelect.value) {
+        hbShowFieldError(countrySelect, "Select your country.");
+        valid = false;
+      }
+      if (passwordInput.value.length < 8) {
+        hbShowFieldError(passwordInput, "Password must be at least 8 characters.");
+        valid = false;
+      }
+      if (confirmInput.value !== passwordInput.value || !confirmInput.value) {
+        hbShowFieldError(confirmInput, "Passwords do not match.");
+        valid = false;
+      }
+      const termsError = document.getElementById("terms-error");
+      if (!termsInput.checked) {
+        termsError.textContent = "You must accept the terms to continue.";
+        termsError.classList.add("show");
+        valid = false;
+      } else {
+        termsError.classList.remove("show");
+      }
+
+      if (!valid) return;
+
+      const result = HB.register({
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        phone: phoneInput.value.trim(),
+        password: passwordInput.value,
+        role: roleInput.value,
+        country: countrySelect.value,
+      });
+
+      if (!result.ok) {
+        formAlert.textContent = result.message;
+        formAlert.classList.add("show");
+        return;
+      }
+
+      hbToast(`Welcome to HopeBridge, ${result.user.name.split(" ")[0]}!`, "success");
+      setTimeout(() => (window.location.href = "dashboard.html"), 700);
+    });
+  });
+</script>
+</body>
+</html>

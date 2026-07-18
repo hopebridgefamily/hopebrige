@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply for Help — HopeBridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Apply for Help</div>
+    <h1>Apply for Emergency Assistance</h1>
+    <p>Tell us what's happening. Our team reviews every application with care, and verified cases are shared with our donor community.</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="form-shell">
+
+    <div class="alert alert-success" id="submit-success">
+      &#9989; Your application has been received! Our team will review it and reach out within 2&ndash;3 business days.
+    </div>
+
+    <div class="progress-steps">
+      <div class="pstep active" data-step="1">
+        <div class="pstep-circle">1</div>
+        <div class="pstep-label">Your Info</div>
+      </div>
+      <div class="pstep" data-step="2">
+        <div class="pstep-circle">2</div>
+        <div class="pstep-label">Emergency Details</div>
+      </div>
+      <div class="pstep" data-step="3">
+        <div class="pstep-circle">3</div>
+        <div class="pstep-label">Review &amp; Submit</div>
+      </div>
+    </div>
+
+    <form id="apply-form" novalidate>
+
+      <!-- STEP 1 -->
+      <div class="form-section active" data-section="1">
+        <h3>Your information</h3>
+        <div class="row-2">
+          <div class="field">
+            <label for="full-name">Full name</label>
+            <input class="input" type="text" id="full-name" data-error-for="full-name-error" placeholder="Jane Doe">
+            <span class="error-text" id="full-name-error"></span>
+          </div>
+          <div class="field">
+            <label for="apply-email">Email address</label>
+            <input class="input" type="email" id="apply-email" data-error-for="apply-email-error" placeholder="you@example.com">
+            <span class="error-text" id="apply-email-error"></span>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="apply-phone">Phone number</label>
+            <input class="input" type="tel" id="apply-phone" data-error-for="apply-phone-error" placeholder="+254 700 000 000">
+            <span class="error-text" id="apply-phone-error"></span>
+          </div>
+          <div class="field">
+            <label for="location">City / Location</label>
+            <input class="input" type="text" id="location" data-error-for="location-error" placeholder="Nairobi, Kenya">
+            <span class="error-text" id="location-error"></span>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="apply-country">Country</label>
+            <select class="input" id="apply-country" data-error-for="apply-country-error"></select>
+            <span class="error-text" id="apply-country-error"></span>
+          </div>
+          <span></span>
+        </div>
+        <div class="form-nav-btns">
+          <span></span>
+          <button type="button" class="btn btn-primary-blue next-btn" data-next="2">Continue &rarr;</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="form-section" data-section="2">
+        <h3>Emergency details</h3>
+        <div class="field">
+          <label for="category">Category of emergency</label>
+          <select class="input" id="category" data-error-for="category-error">
+            <option value="">Select a category</option>
+            <option>Medical Emergency</option>
+            <option>House Fire</option>
+            <option>Natural Disaster</option>
+            <option>Job Loss</option>
+            <option>School Aid</option>
+            <option>Other Urgent Need</option>
+          </select>
+          <span class="error-text" id="category-error"></span>
+        </div>
+        <div class="field" id="school-aid-field" style="display:none;">
+          <label for="school-aid-type">Type of school aid needed</label>
+          <select class="input" id="school-aid-type" data-error-for="school-aid-type-error">
+            <option value="">Select the type of aid</option>
+            <option>Tuition Fee</option>
+            <option>Student Loan</option>
+            <option>Scholarship</option>
+            <option>Laptop / Tablet for Learning</option>
+            <option>Other Educational Need</option>
+          </select>
+          <span class="error-text" id="school-aid-type-error"></span>
+        </div>
+        <div class="field" id="other-category-field" style="display:none;">
+          <label for="other-category">Describe the type of help you need</label>
+          <input class="input" type="text" id="other-category" data-error-for="other-category-error" placeholder="e.g. Funeral costs, legal aid, disability equipment&hellip;">
+          <span class="error-text" id="other-category-error"></span>
+        </div>
+        <div class="field">
+          <label for="amount-needed">Amount needed (USD)</label>
+          <input class="input" type="number" min="1" id="amount-needed" data-error-for="amount-needed-error" placeholder="e.g. 2000">
+          <span class="error-text" id="amount-needed-error"></span>
+        </div>
+        <div class="field">
+          <label for="description">Describe your situation</label>
+          <textarea class="input" id="description" data-error-for="description-error" placeholder="Share what happened and how the funds will help. Be as specific as you can — this is what donors will read."></textarea>
+          <span class="field-hint">Minimum 40 characters.</span>
+          <span class="error-text" id="description-error"></span>
+        </div>
+        <div class="field">
+          <label for="documents">Supporting documents (optional)</label>
+          <input class="input" type="file" id="documents" multiple>
+          <span class="field-hint">Medical bills, police/fire reports, or other proof of the emergency.</span>
+        </div>
+        <div class="form-nav-btns">
+          <button type="button" class="btn btn-outline prev-btn" data-prev="1">&larr; Back</button>
+          <button type="button" class="btn btn-primary-blue next-btn" data-next="3">Continue &rarr;</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="form-section" data-section="3">
+        <h3>Review &amp; submit</h3>
+        <div id="review-summary" style="background:var(--bg); border-radius:12px; padding:20px; font-size:.9rem; color:var(--text-muted); margin-bottom:20px;"></div>
+        <div class="check-row">
+          <input type="checkbox" id="confirm-truth">
+          <label for="confirm-truth">I confirm the information provided is accurate to the best of my knowledge.</label>
+        </div>
+        <span class="error-text" id="confirm-truth-error"></span>
+        <div class="form-nav-btns">
+          <button type="button" class="btn btn-outline prev-btn" data-prev="2">&larr; Back</button>
+          <button type="submit" class="btn btn-primary-green">Submit Application</button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<div style="height:80px;"></div>
+<div id="site-footer"></div>
+
+<script src="js/auth.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/apply.js"></script>
+</body>
+</html>

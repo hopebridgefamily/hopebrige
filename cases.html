@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verified Cases — HopeBridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Verified Cases</div>
+    <h1>Verified Emergency Cases</h1>
+    <p>Every case here has been reviewed and verified by our team before it's shared with donors.</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="cta-banner" style="margin-bottom:32px;">
+    <div class="cta-left">
+      <div class="cta-icon">&#128221;</div>
+      <div>
+        <h3>Don't see your situation listed?</h3>
+        <p>You're not limited to these categories — describe your own emergency, including school aid like tuition, student loans, scholarships, or a laptop for learning.</p>
+      </div>
+    </div>
+    <div class="cta-right">
+      <a href="apply.html" class="btn btn-primary-green">Apply for Help</a>
+    </div>
+  </div>
+
+  <div class="filters-bar" id="filters-bar">
+    <button class="filter-chip active" data-filter="all">All Cases</button>
+    <button class="filter-chip" data-filter="Medical Emergency">Medical Emergency</button>
+    <button class="filter-chip" data-filter="House Fire">House Fire</button>
+    <button class="filter-chip" data-filter="Natural Disaster">Natural Disaster</button>
+    <button class="filter-chip" data-filter="Job Loss">Job Loss</button>
+    <button class="filter-chip" data-filter="School Aid">School Aid</button>
+    <button class="filter-chip" data-filter="Other Urgent Need">Other</button>
+  </div>
+
+  <div class="case-grid" id="all-cases-grid" style="margin-bottom:90px;">
+
+    <article class="case-card" data-category="Medical Emergency">
+      <div class="case-media">
+        <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?q=80&w=600&auto=format&fit=crop" alt="Maria, who needs urgent heart surgery">
+        <span class="case-verified">&#10003; VERIFIED</span>
+      </div>
+      <div class="case-body">
+        <span class="case-tag" style="color:var(--blue);">Medical Emergency</span>
+        <h3>Help Maria with Surgery</h3>
+        <p class="case-desc">Maria needs urgent heart surgery and financial support.</p>
+        <div class="case-amount">$2,350 raised <span>of $5,000 goal</span></div>
+        <div class="progress-track"><div class="progress-fill" data-pct="47" style="width:47%; background:var(--blue);"></div></div>
+        <div class="case-meta"><span>47% funded</span><span>12 days left</span></div>
+        <a href="donate.html?case=maria" class="btn btn-primary-blue">&#9829; Donate Now</a>
+      </div>
+    </article>
+
+    <article class="case-card" data-category="House Fire">
+      <div class="case-media">
+        <img src="https://images.unsplash.com/photo-1610478239817-e6f0f5e64d94?q=80&w=600&auto=format&fit=crop" alt="House damaged by fire">
+        <span class="case-verified">&#10003; VERIFIED</span>
+      </div>
+      <div class="case-body">
+        <span class="case-tag" style="color:var(--orange);">House Fire</span>
+        <h3>Rebuild After House Fire</h3>
+        <p class="case-desc">The Johnson family lost everything in a devastating fire.</p>
+        <div class="case-amount">$1,850 raised <span>of $4,000 goal</span></div>
+        <div class="progress-track"><div class="progress-fill" data-pct="46" style="width:46%; background:var(--orange);"></div></div>
+        <div class="case-meta"><span>46% funded</span><span>8 days left</span></div>
+        <a href="donate.html?case=johnson" class="btn" style="background:var(--orange); color:#fff;">&#9829; Donate Now</a>
+      </div>
+    </article>
+
+    <article class="case-card" data-category="Natural Disaster">
+      <div class="case-media">
+        <img src="https://images.unsplash.com/photo-1547683905-f686c993aae5?q=80&w=600&auto=format&fit=crop" alt="Flooded neighborhood">
+        <span class="case-verified">&#10003; VERIFIED</span>
+      </div>
+      <div class="case-body">
+        <span class="case-tag" style="color:#12968A;">Natural Disaster</span>
+        <h3>Flood Relief Assistance</h3>
+        <p class="case-desc">Help the Ahmed family recover after severe flooding.</p>
+        <div class="case-amount">$3,200 raised <span>of $6,000 goal</span></div>
+        <div class="progress-track"><div class="progress-fill" data-pct="53" style="width:53%; background:#12968A;"></div></div>
+        <div class="case-meta"><span>53% funded</span><span>15 days left</span></div>
+        <a href="donate.html?case=ahmed" class="btn" style="background:#12968A; color:#fff;">&#9829; Donate Now</a>
+      </div>
+    </article>
+
+    <article class="case-card" data-category="Job Loss">
+      <div class="case-media">
+        <img src="https://images.unsplash.com/photo-1541580621-38f4e5c2c3e6?q=80&w=600&auto=format&fit=crop" alt="Man holding a need work sign">
+        <span class="case-verified">&#10003; VERIFIED</span>
+      </div>
+      <div class="case-body">
+        <span class="case-tag" style="color:var(--purple);">Job Loss</span>
+        <h3>Help After Job Loss</h3>
+        <p class="case-desc">Michael is struggling after losing his job unexpectedly.</p>
+        <div class="case-amount">$1,150 raised <span>of $3,000 goal</span></div>
+        <div class="progress-track"><div class="progress-fill" data-pct="38" style="width:38%; background:var(--purple);"></div></div>
+        <div class="case-meta"><span>38% funded</span><span>10 days left</span></div>
+        <a href="donate.html?case=michael" class="btn" style="background:var(--purple); color:#fff;">&#9829; Donate Now</a>
+      </div>
+    </article>
+
+    <article class="case-card" data-category="Medical Emergency">
+      <div class="case-media">
+        <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=600&auto=format&fit=crop" alt="Elderly patient in hospital bed">
+        <span class="case-verified">&#10003; VERIFIED</span>
+      </div>
+      <div class="case-body">
+        <span class="case-tag" style="color:var(--blue);">Medical Emergency</span>
+        <h3>Grace's Cancer Treatment</h3>
+        <p class="case-desc">Grace needs help covering chemotherapy costs after diagnosis.</p>
+        <div class="case-amount">$4,100 raised <span>of $8,000 goal</span></div>
+        <div class="progress-track"><div class="progress-fill" data-pct="51" style="width:51%; background:var(--blue);"></div></div>
+        <div class="case-meta"><span>51% funded</span><span>20 days left</span></div>
+        <a href="donate.html?case=grace" class="btn btn-primary-blue">&#9829; Donate Now</a>
+      </div>
+    </article>
+
+    <article class="case-card" data-category="Natural Disaster">
+      <div class="case-media">
+        <img src="https://images.unsplash.com/photo-1600493072306-a25c1cb60faf?q=80&w=600&auto=format&fit=crop" alt="Storm damaged homes">
+        <span class="case-verified">&#10003; VERIFIED</span>
+      </div>
+      <div class="case-body">
+        <span class="case-tag" style="color:#12968A;">Natural Disaster</span>
+        <h3>Storm Damage Recovery</h3>
+        <p class="case-desc">The Osei family's roof was destroyed in a recent storm.</p>
+        <div class="case-amount">$980 raised <span>of $2,500 goal</span></div>
+        <div class="progress-track"><div class="progress-fill" data-pct="39" style="width:39%; background:#12968A;"></div></div>
+        <div class="case-meta"><span>39% funded</span><span>18 days left</span></div>
+        <a href="donate.html?case=osei" class="btn" style="background:#12968A; color:#fff;">&#9829; Donate Now</a>
+      </div>
+    </article>
+
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="js/auth.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/cases.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — HopeBridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="dash-shell">
+  <div class="dash-head">
+    <div>
+      <h1 id="dash-greeting" style="margin-bottom:4px;">Welcome back</h1>
+      <p style="color:var(--text-muted); margin:0;">Here's what's happening with your HopeBridge account.</p>
+    </div>
+    <div style="display:flex; gap:12px;">
+      <a href="apply.html" class="btn btn-primary-green">Apply for Help</a>
+      <a href="donate.html" class="btn btn-primary-blue">Donate</a>
+    </div>
+  </div>
+
+  <div class="dash-cards">
+    <div class="dash-card">
+      <div class="stat-num" id="stat-applications">0</div>
+      <div class="stat-label" style="color:var(--green-dark);">Applications Submitted</div>
+    </div>
+    <div class="dash-card">
+      <div class="stat-num" id="stat-donations">0</div>
+      <div class="stat-label" style="color:var(--blue);">Donations Made</div>
+    </div>
+    <div class="dash-card">
+      <div class="stat-num" id="stat-total-donated">$0</div>
+      <div class="stat-label" style="color:var(--purple);">Total Contributed</div>
+    </div>
+  </div>
+
+  <h3>Your Applications</h3>
+  <div id="applications-list"></div>
+
+  <h3 style="margin-top:36px;">Your Donations</h3>
+  <div id="donations-list"></div>
+
+  <h3 style="margin-top:36px;">Share Your Experience</h3>
+  <div class="dash-card" id="review-card">
+    <p style="color:var(--text-muted); margin-top:0;">Your feedback helps other families and donors trust HopeBridge — and it shows up on our homepage.</p>
+    <div class="star-picker" id="review-stars" data-rating="0">
+      <button type="button" class="star-btn" data-value="1">&#9733;</button>
+      <button type="button" class="star-btn" data-value="2">&#9733;</button>
+      <button type="button" class="star-btn" data-value="3">&#9733;</button>
+      <button type="button" class="star-btn" data-value="4">&#9733;</button>
+      <button type="button" class="star-btn" data-value="5">&#9733;</button>
+    </div>
+    <span class="error-text" id="review-rating-error"></span>
+    <div class="field" style="margin-top:14px;">
+      <textarea class="input" id="review-comment" data-error-for="review-comment-error" placeholder="Tell us about your experience with HopeBridge&hellip;"></textarea>
+      <span class="error-text" id="review-comment-error"></span>
+    </div>
+    <button type="button" class="btn btn-primary-green" id="submit-review-btn">Submit Review</button>
+    <span id="review-submitted-note" style="display:none; margin-left:12px; font-size:.85rem; color:var(--green-dark);">&#10003; Thanks — your review is live.</span>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="js/auth.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
